@@ -1,0 +1,56 @@
+/* Shared by both themes. Riso inks on paper. */
+:root {
+  --violet: #5218fa;
+  --lemon: #e8ff2b;
+  --ink: #16112b;
+  --paper: #ffffff;
+  --newsprint: #f7f4ea;
+  --missing: #ff2e63;
+  --unclear: #ff9f1c;
+  --violet-wash: #efeaff;
+
+  --font-display: 'Big Shoulders Display', 'Bricolage Grotesque', sans-serif;
+  --font-ui: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-paper: 'Newsreader', 'Tiro Devanagari Hindi', 'Tiro Bangla', 'Tiro Kannada', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'Tiro Devanagari Hindi', 'Tiro Bangla', 'Tiro Kannada', ui-monospace, monospace;
+  --font-scripts: 'Tiro Devanagari Hindi', 'Tiro Bangla', 'Tiro Kannada', serif;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 40px;
+
+  --line: 2px solid var(--ink);
+  --dots-light: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1.2px) 0 0 / 6px 6px;
+  --stamp-tilt: -2.5deg;
+  --misreg-x: 3px;
+  --misreg-y: 2px;
+  --paper-shadow: 10px 10px 0 var(--violet);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body,
+#root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--newsprint);
+  color: var(--ink);
+  font: 400 15px/1.45 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea { font: inherit; color: inherit; }
+
+[lang='hi'] { font-family: 'Tiro Devanagari Hindi', var(--font-paper); }
+[lang='bn'] { font-family: 'Tiro Bangla', var(--font-paper); }
+[lang='kn'] { font-family: 'Tiro Kannada', var(--font-paper); }

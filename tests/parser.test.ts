@@ -99,6 +99,13 @@ describe('parser · ambiguity and unknowns', () => {
       ['3 point 1 4', '3.14'],
       ['F vector equals q E vector', '\\vec{F}=q\\vec{E}'],
       ['v equals u plus a t', 'v=u+at'],
+      ['e raise to i pi plus 1 equals 0', 'e^{i\\pi}+1=0'],
+      ['x power 1 by 2', 'x^{\\frac{1}{2}}'],
+      ['integral of x plus 1 dx', '\\int\\left(x+1\\right)\\,dx'],
+      ['x² + 1 = 5', 'x^{2}+1=5'],
+      ['x ka varg jod 2 x barabar ek', 'x^{2}+2x=1'],
+      ['a over b whole square', '\\left(\\frac{a}{b}\\right)^{2}'],
+      ['F equals q into bracket E plus v cross B close', '\\mathbf{F}=q\\left(\\mathbf{E}+\\mathbf{v}\\times\\mathbf{B}\\right)'],
     ];
     for (const [spoken, expected] of more) {
       const r = parse(spoken);

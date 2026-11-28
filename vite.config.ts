@@ -4,5 +4,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: { port: 3000 },
+  // KaTeX + React in one chunk is ~550 kB (170 kB gzipped); fine for an offline-first tool.
+  build: { chunkSizeWarningLimit: 800 },
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },
 } as never);

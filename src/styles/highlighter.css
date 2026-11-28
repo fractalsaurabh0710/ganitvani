@@ -1,0 +1,17 @@
+/* "Highlighter": same layout, flat violet / lemon / white. No halftone, no misregistration, no tilted stamps. */
+[data-theme='highlighter'] {
+  --stamp-tilt: 0deg;
+  --misreg-x: 0px;
+  --misreg-y: 0px;
+  --paper-shadow: 10px 10px 0 var(--lemon);
+}
+[data-theme='highlighter'] .topbar,
+[data-theme='highlighter'] .stage { background: var(--violet); }
+[data-theme='highlighter'] .wordmark,
+[data-theme='highlighter'] .solutions h2,
+[data-theme='highlighter'] .settings h2 { text-shadow: none; }
+[data-theme='highlighter'] .overprint::after { display: none; }
+[data-theme='highlighter'] .paper-head h1 { background: var(--lemon); display: inline-block; padding: 0 8px; }
+[data-theme='highlighter'] .says { -webkit-mask: none; mask: none; border: var(--line); }
+[data-theme='highlighter'] .demo { color: var(--paper); }
+[data-theme='highlighter'] .demo .stamp-lemon { color: var(--lemon); }

@@ -1,0 +1,44 @@
+/* Print / PDF: the paper only, A4, 14 mm margins, crop marks kept, no badges or shadows. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+
+  html,
+  body,
+  #root,
+  .app { height: auto; background: #fff; }
+
+  .topbar,
+  .left,
+  .badge,
+  .settings-wrap,
+  .paper-empty { display: none !important; }
+
+  .workspace { display: block; }
+  .right,
+  .desk { overflow: visible; padding: 0; background: #fff; }
+
+  .paper {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 6mm 4mm 14mm 22mm;
+    border: 0;
+    box-shadow: none;
+  }
+  .paper::before { left: 15mm; }
+  .qnum { left: -22mm; width: 16mm; font-size: 46px; }
+
+  /* crop marks move inside the printable area so the printer keeps them */
+  .crop.tl { top: 0; left: 0; }
+  .crop.tr { top: 0; right: 0; }
+  .crop.bl { bottom: 0; left: 0; }
+  .crop.br { bottom: 0; right: 0; }
+
+  .reg-chip { position: static; margin-top: 10mm; justify-content: flex-end; }
+  .block,
+  .options { break-inside: avoid; }
+  .editable,
+  .editable:hover { outline: none; }
+  .stamp-in { animation: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

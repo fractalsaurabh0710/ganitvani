@@ -6,7 +6,7 @@ export type ReplyKey =
   | 'header' | 'question' | 'options' | 'optionMissing' | 'answer' | 'solution' | 'optionChanged'
   | 'undone' | 'nothingToUndo' | 'equation' | 'named' | 'twoReadings' | 'didYouMean' | 'whichForm'
   | 'unclear' | 'noQuestion' | 'noOptions' | 'sayLetter' | 'gaps' | 'ready' | 'keyNotSet'
-  | 'saved' | 'removed' | 'empty' | 'goBack' | 'noteAdded' | 'nothingYet';
+  | 'saved' | 'removed' | 'empty' | 'goBack' | 'noteAdded' | 'nothingYet' | 'claudeReading';
 
 const R: Record<ReplyKey, Record<Lang, string>> = {
   header: { en: 'Header set.', hi: 'शीर्षक लग गया।', bn: 'শিরোনাম বসানো হল।', kn: 'ಶೀರ್ಷಿಕೆ ಹಾಕಿದೆ.' },
@@ -36,6 +36,7 @@ const R: Record<ReplyKey, Record<Lang, string>> = {
   goBack: { en: 'Back to the sheet.', hi: 'शीट पर वापस।', bn: 'শিটে ফিরলাম।', kn: 'ಶೀಟ್‌ಗೆ ಹಿಂತಿರುಗಿದೆ.' },
   noteAdded: { en: 'Added as heard.', hi: 'जैसा सुना, जोड़ा।', bn: 'যেমন শুনেছি, যোগ হল।', kn: 'ಕೇಳಿದಂತೆ ಸೇರಿಸಿದೆ.' },
   nothingYet: { en: 'Sheet is empty.', hi: 'शीट खाली है।', bn: 'শিট খালি।', kn: 'ಶೀಟ್ ಖಾಲಿ ಇದೆ.' },
+  claudeReading: { en: "Claude's reading.", hi: 'Claude का पाठ।', bn: 'Claude-এর পাঠ।', kn: 'Claude ಓದಿದ್ದು.' },
 };
 
 export function reply(key: ReplyKey, lang: Lang, vars: Record<string, string | number> = {}): string {
