@@ -1,0 +1,9 @@
+services:
+  ganitvani:
+    build:
+      context: .
+      args:
+        VITE_CLAUDE_MODEL: ${VITE_CLAUDE_MODEL:-claude-sonnet-5-5}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

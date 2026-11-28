@@ -5,3 +5,5 @@ dist
 *.log
 tests/out
 .claude/settings.local.json
+*.tsbuildinfo
+.claude/
