@@ -2,6 +2,13 @@
 
 **Speak the maths, get the paper.**
 
+- **Try it live:** https://fractalsaurabh0710.github.io/ganitvani/
+- **Demo video:** _link coming_ (script in [docs/DEMO-VIDEO.md](docs/DEMO-VIDEO.md))
+- **Pitch deck:** [docs/Ganitvani-pitch-deck.pdf](docs/Ganitvani-pitch-deck.pdf)
+- **A worksheet made entirely by voice:** [docs/sample-worksheet.pdf](docs/sample-worksheet.pdf)
+
+![Ganitvani asking which of two readings of a root was meant, next to a worksheet built by voice](docs/media/app-two-readings.png)
+
 Ganitvani is a maths worksheet maker you talk to. A teacher holds Fn, says the maths the way she says it in class, in English, Hindi, Bengali or Kannada (usually mixed), and Wispr Flow types it into Ganitvani. Ganitvani turns it into typeset maths straight away and builds a printable A4 worksheet: header, questions, options, answer key and solutions.
 
 It is for school maths and physics teachers (Classes 7 to 12, CBSE and state boards, including West Bengal and Karnataka), JEE/NEET coaching faculty, and Hindi-, Bengali- and Kannada-medium teachers who think in more than one language, don't use LaTeX, and currently spend an evening typing each worksheet.
@@ -129,3 +136,9 @@ Open **Settings**, paste an Anthropic API key, and an **Ask Claude** card appear
 - The `.tex` export compiles with pdfLaTeX, but Hindi, Bengali and Kannada text in it is replaced by a marker under pdfLaTeX. Compile with XeLaTeX or LuaLaTeX and a suitable font to keep it. Printing from the browser (Print / PDF) keeps all scripts.
 - The sheet lives in one browser's localStorage. There are no accounts and no sync.
 - Wispr Flow is a separate app; Ganitvani only reads what it types.
+
+## Docs and tooling
+
+- `docs/deck/index.html` is the pitch deck source; `node scripts/deck-pdf.mjs` prints it to `docs/Ganitvani-pitch-deck.pdf` with headless Edge or Chrome.
+- `node scripts/capture.mjs` runs the demo in a headless browser against http://localhost:3000 and refreshes the screenshots in `docs/media/` and `docs/sample-worksheet.pdf`.
+- Every push to `main` runs the tests and publishes the live demo to GitHub Pages (`.github/workflows/pages.yml`).

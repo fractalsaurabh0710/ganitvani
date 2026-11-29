@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ganitvani · pitch deck</title>
+<link rel="stylesheet" href="/node_modules/@fontsource/big-shoulders-display/800.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/bricolage-grotesque/400.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/bricolage-grotesque/600.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/newsreader/400-italic.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/ibm-plex-mono/600.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/tiro-devanagari-hindi/400.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/tiro-bangla/400.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/tiro-kannada/400.css">
+<link rel="stylesheet" href="/node_modules/katex/dist/katex.min.css">
+<script src="/node_modules/katex/dist/katex.min.js"></script>
+<style>
+  :root {
+    --violet: #5218fa; --lemon: #e8ff2b; --ink: #16112b; --paper: #fff; --newsprint: #f7f4ea; --red: #ff2e63; --orange: #ff9f1c;
+    --display: 'Big Shoulders Display', sans-serif; --ui: 'Bricolage Grotesque', sans-serif;
+    --serif: 'Newsreader', 'Tiro Devanagari Hindi', 'Tiro Bangla', 'Tiro Kannada', serif;
+    --mono: 'IBM Plex Mono', 'Tiro Devanagari Hindi', 'Tiro Bangla', 'Tiro Kannada', monospace;
+    --dots: radial-gradient(circle, rgba(255,255,255,.14) 1.2px, transparent 1.5px) 0 0 / 8px 8px;
+  }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #ccc; }
+  body { font: 400 22px/1.4 var(--ui); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { position: relative; width: 1280px; height: 720px; overflow: hidden; margin: 0 auto 24px; padding: 64px 80px; background: var(--newsprint); break-after: page; }
+  @media print { html, body { background: none; } .slide { margin: 0; } }
+  .slide.violet { background: var(--dots), var(--violet); color: var(--paper); }
+  .slide.ink { background: var(--ink); color: var(--paper); }
+
+  h1, h2 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .95; letter-spacing: .01em; }
+  h2 { font-size: 72px; color: var(--violet); white-space: nowrap; text-shadow: 3px 3px 0 var(--lemon); }
+  .violet h2, .ink h2 { color: var(--paper); }
+  .kicker { font: 600 15px var(--mono); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; color: var(--violet); }
+  .violet .kicker, .ink .kicker { color: var(--lemon); }
+  .lede { font: italic 400 32px/1.3 var(--serif); margin: 22px 0 0; max-width: 1000px; }
+  .num { position: absolute; right: 60px; bottom: 30px; font: 12px var(--mono); letter-spacing: .1em; opacity: .7; }
+  .stamp { display: inline-block; border: 3px solid currentColor; padding: 3px 12px; font: 600 16px var(--mono); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-2.5deg); }
+  .crop { position: absolute; width: 22px; height: 22px; border: 0 solid currentColor; opacity: .55; }
+  .crop.tl { top: 22px; left: 22px; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+  .crop.tr { top: 22px; right: 22px; border-left-width: 1.5px; border-bottom-width: 1.5px; }
+  .crop.bl { bottom: 22px; left: 22px; border-right-width: 1.5px; border-top-width: 1.5px; }
+  .crop.br { bottom: 22px; right: 22px; border-left-width: 1.5px; border-top-width: 1.5px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { padding: 10px 0; border-top: 2px solid var(--ink); }
+  .violet ul.plain li, .ink ul.plain li { border-color: rgba(255,255,255,.6); }
+  .card { background: var(--paper); border: 2px solid var(--ink); padding: 22px 24px; box-shadow: 8px 8px 0 var(--violet); }
+  .card h3 { margin: 0 0 8px; font: 800 30px/1 var(--display); text-transform: uppercase; color: var(--violet); }
+  .card p { margin: 0; font-size: 19px; }
+  .shot { border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--violet); display: block; }
+  .mono { font-family: var(--mono); }
+  .lemon { background: var(--lemon); color: var(--ink); padding: 0 8px; }
+  b { font-weight: 600; }
+
+  /* title */
+  .title .wordmark { font: 800 190px/.85 var(--display); text-transform: uppercase; text-shadow: 6px 5px 0 var(--lemon); margin-top: 40px; }
+  .title .scripts { font: 400 44px/1.3 'Tiro Devanagari Hindi', 'Tiro Bangla', 'Tiro Kannada', serif; margin-top: 18px; }
+  .title .tag { font: italic 400 40px var(--serif); margin-top: 26px; }
+  .title .foot { position: absolute; left: 80px; bottom: 56px; font: 16px var(--mono); line-height: 1.7; }
+
+  /* say → get table */
+  table.say { width: 100%; border-collapse: collapse; margin-top: 28px; }
+  table.say td { border-top: 2px solid var(--ink); padding: 12px 10px; vertical-align: middle; }
+  table.say td.lang { font: 600 15px var(--mono); letter-spacing: .1em; color: var(--violet); width: 120px; }
+  table.say td.spoken { font: 19px/1.35 var(--mono); width: 560px; }
+  table.say td.tex { font-size: 26px; }
+
+  /* flow diagram */
+  .flow { display: flex; flex-direction: column; gap: 12px; }
+  .flow .step { border: 2px solid var(--paper); padding: 11px 16px; }
+  .flow .step b { display: block; font: 800 24px/1 var(--display); text-transform: uppercase; color: var(--lemon); margin-bottom: 5px; }
+  .flow .step span { display: block; font-size: 16px; line-height: 1.3; }
+
+  .plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 34px; }
+  .plan .phase { border-top: 6px solid var(--violet); padding-top: 12px; }
+  .plan .when { font: 600 14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--violet); }
+  .plan h3 { margin: 6px 0 10px; font: 800 30px/1 var(--display); text-transform: uppercase; }
+  .plan ul { margin: 0; padding-left: 18px; font-size: 17px; }
+  .plan li { margin-bottom: 6px; }
+
+  .deps { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 26px; font-size: 18px; }
+  .deps div { border-top: 2px solid var(--ink); padding: 11px 0; }
+  .deps b { display: block; font-size: 19px; }
+  .deps .risk { color: #4a4460; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+  .stat { border: 2px solid var(--paper); padding: 16px; }
+  .stat .n { font: 800 72px/1 var(--display); color: var(--lemon); }
+  .stat .l { font-size: 17px; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · title -->
+<section class="slide violet title">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <span class="stamp" style="color: var(--lemon)">Wispr Flow × Scaler · voice-first hackathon</span>
+  <div class="wordmark">Ganitvani</div>
+  <div class="scripts">गणितवाणी · গণিতবাণী · ಗಣಿತವಾಣಿ</div>
+  <div class="tag">Speak the maths, get the paper.</div>
+  <div class="foot">github.com/fractalsaurabh0710/ganitvani<br>fractalsaurabh0710.github.io/ganitvani</div>
+</section>
+
+<!-- 2 · problem -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2 data-t="One worksheet, one evening">One worksheet, one evening</h2>
+  <p class="lede">An Indian maths teacher can explain a quadratic in ten seconds out loud. Typing the same thing for a worksheet takes minutes.</p>
+  <div class="cols3">
+    <div class="card"><h3>Equation editors are slow</h3><p>Click a fraction box, click a root, find θ in a symbol menu. Every equation is a dozen clicks.</p></div>
+    <div class="card"><h3>LaTeX is a second language</h3><p>It makes beautiful papers, but almost no school teacher writes <span class="mono">\frac{-b\pm\sqrt{…}}{2a}</span> from memory.</p></div>
+    <div class="card"><h3>Dictation gets it wrong</h3><p>Say "x square plus 1" to a normal voice typer and you get the words, not <span class="tex" data-tex="x^{2}+1"></span>. And teachers mix Hindi, Bengali or Kannada into every sentence.</p></div>
+  </div>
+  <div class="num">02</div>
+</section>
+
+<!-- 3 · users -->
+<section class="slide">
+  <div class="kicker">Who it is for</div>
+  <h2 data-t="Teachers who think out loud">Teachers who think out loud</h2>
+  <div class="cols">
+    <ul class="plain">
+      <li><b>School maths and physics teachers, Classes 7–12.</b> CBSE and state boards, including West Bengal and Karnataka.</li>
+      <li><b>JEE / NEET coaching faculty.</b> Daily practice sheets, heavy on calculus, vectors and physics formulas.</li>
+      <li><b>Hindi-, Bengali- and Kannada-medium teachers.</b> The question is in their language; the maths terms are often in English.</li>
+    </ul>
+    <div>
+      <p style="margin:0 0 14px; font: italic 28px/1.35 var(--serif)">What they say in class:</p>
+      <p class="mono" style="font-size:22px; margin:0 0 10px">"x ka square minus 2 x guna y"</p>
+      <p class="mono" style="font-size:22px; margin:0 0 10px">"x er borgo jog 2 x soman ek"</p>
+      <p class="mono" style="font-size:22px; margin:0 0 22px">"x varga koodu 2 x samana ondu"</p>
+      <p style="margin:0; font-size:20px">What they need: <b>those exact words</b> turned into a clean, printable paper, without learning a tool.</p>
+    </div>
+  </div>
+  <div class="num">03</div>
+</section>
+
+<!-- 4 · how it works -->
+<section class="slide violet">
+  <div class="kicker">How it works</div>
+  <h2>Hold Fn. Speak. Print.</h2>
+  <div style="display:grid; grid-template-columns: 400px 1fr; gap: 36px; margin-top: 30px;">
+    <div class="flow">
+      <div class="step"><b>1 · Wispr Flow</b><span>The teacher holds Fn and talks. Flow types the words into Ganitvani.</span></div>
+      <div class="step"><b>2 · Commands</b><span>"agla sawaal", "bikolpo", "thik uttor B", "undo", in four languages.</span></div>
+      <div class="step"><b>3 · Maths parser</b><span>A deterministic grammar turns speech into LaTeX. No AI, no key, offline.</span></div>
+      <div class="step"><b>4 · A4 paper</b><span>Questions, options, answer key. Print to PDF or export .tex.</span></div>
+    </div>
+    <img class="shot" src="../media/app-two-readings.png" alt="Ganitvani showing two readings of an ambiguous root" style="width: 100%;">
+  </div>
+  <div class="num">04</div>
+</section>
+
+<!-- 5 · say / get -->
+<section class="slide">
+  <div class="kicker">What teachers say → what they get</div>
+  <h2 data-t="Mixed language, clean maths">Mixed language, clean maths</h2>
+  <table class="say">
+    <tr><td class="lang">English</td><td class="spoken">x equals minus b plus minus root b square minus 4ac whole upon 2a</td><td class="tex" data-tex="x=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}"></td></tr>
+    <tr><td class="lang">Hindi</td><td class="spoken">sin square theta plus cos square theta barabar ek</td><td class="tex" data-tex="\sin^{2}\theta+\cos^{2}\theta=1"></td></tr>
+    <tr><td class="lang">Bengali</td><td class="spoken">x এর বর্গ যোগ ২ x সমান ১</td><td class="tex" data-tex="x^{2}+2x=1"></td></tr>
+    <tr><td class="lang">Kannada</td><td class="spoken">x varga koodu 2 x samana ondu</td><td class="tex" data-tex="x^{2}+2x=1"></td></tr>
+    <tr><td class="lang">Slip</td><td class="spoken">x square, nahi nahi, x cube plus 1</td><td class="tex" data-tex="x^{3}+1"></td></tr>
+    <tr><td class="lang">Physics</td><td class="spoken">del dot E barabar rho upon epsilon not</td><td class="tex" data-tex="\nabla\cdot\mathbf{E}=\frac{\rho}{\epsilon_{0}}"></td></tr>
+    <tr><td class="lang">By name</td><td class="spoken">"insert Bernoulli", "Shridharacharya formula" · 47 named equations</td><td class="tex" data-tex="P+\tfrac{1}{2}\rho v^{2}+\rho gh=\text{const}"></td></tr>
+  </table>
+  <div class="num">05</div>
+</section>
+
+<!-- 6 · asks when unsure -->
+<section class="slide">
+  <div class="kicker">Trust</div>
+  <h2 data-t="It asks when it isn't sure">It asks when it isn't sure</h2>
+  <p class="lede">A wrong formula on an exam paper is worse than no formula. So Ganitvani never guesses quietly.</p>
+  <div class="cols3">
+    <div class="card"><h3>Two readings</h3><p>"root 2 g h upon 3" could be <span class="tex" data-tex="\sqrt{\tfrac{2gh}{3}}"></span> or <span class="tex" data-tex="\tfrac{\sqrt{2gh}}{3}"></span>. It shows both; the teacher presses 1 or 2.</p></div>
+    <div class="card"><h3>Unclear words</h3><p>Words it doesn't know are highlighted, never inserted. "Insert as heard", say it again, or ask Claude with your own key.</p></div>
+    <div class="card"><h3>Missing pieces</h3><p>Three options instead of four leaves a red MISSING slot. Export lists every gap before printing. Undo walks back through everything.</p></div>
+  </div>
+  <div class="num">06</div>
+</section>
+
+<!-- 7 · the paper -->
+<section class="slide" style="padding-right: 40px">
+  <div style="display:grid; grid-template-columns: 430px 1fr; gap: 40px; height: 100%;">
+    <div>
+      <div class="kicker">The output</div>
+      <h2 data-t="A real paper">A real paper</h2>
+      <ul class="plain" style="margin-top: 30px; font-size: 20px">
+        <li>A4 with exam-copy margin and big question numbers</li>
+        <li>Options in a 2×2 grid, answer key, solutions</li>
+        <li>Question text stays in the teacher's language and script</li>
+        <li>Every block is click-to-edit; hand edits always win</li>
+        <li>Print / PDF, or export a .tex file that compiles</li>
+      </ul>
+    </div>
+    <img class="shot" src="../media/paper.png" alt="A worksheet made entirely by voice" style="height: 600px; width: auto; object-fit: cover; object-position: top;">
+  </div>
+  <div class="num">07</div>
+</section>
+
+<!-- 8 · dependencies -->
+<section class="slide">
+  <div class="kicker">What it depends on</div>
+  <h2 data-t="Dependencies and risks">Dependencies and risks</h2>
+  <div class="deps">
+    <div><b>Wispr Flow for dictation</b><span class="risk">Any text box works, so Flow needs no integration. Fallback: the browser's built-in mic.</span></div>
+    <div><b>Browser speech for the fallback mic</b><span class="risk">hi-IN, bn-IN, kn-IN quality varies by browser and OS. Chrome or Edge recommended.</span></div>
+    <div><b>Our own parser and word lists</b><span class="risk">Deterministic and tested (101 tests). Coverage grows with every phrase teachers actually use.</span></div>
+    <div><b>Native-speaker review</b><span class="risk">Bengali and Kannada lists are drafted from references and need checking by teachers who speak them.</span></div>
+    <div><b>KaTeX + fonts, bundled locally</b><span class="risk">No CDN and no server calls, so it works offline in a staff room with bad Wi-Fi.</span></div>
+    <div><b>Claude, optional</b><span class="risk">Only for words the parser can't read, with the teacher's own key, stored in their browser.</span></div>
+  </div>
+  <div class="num">08</div>
+</section>
+
+<!-- 9 · launch plan -->
+<section class="slide">
+  <div class="kicker">Launch plan</div>
+  <h2 data-t="From hackathon to staff room">From hackathon to staff room</h2>
+  <div class="plan">
+    <div class="phase"><div class="when">Now</div><h3>Open demo</h3><ul><li>Public repo, live link, one-command Docker</li><li>Works with no account and no key</li></ul></div>
+    <div class="phase"><div class="when">Weeks 1–4</div><h3>Teacher pilot</h3><ul><li>A small group of maths teachers in Hindi, Bengali and Kannada medium</li><li>Native speakers fix the word lists</li><li>Log phrases the parser missed (opt-in) and add them</li></ul></div>
+    <div class="phase"><div class="when">Months 2–3</div><h3>Worth sharing</h3><ul><li>Save and reuse questions; share sheets as links</li><li>Board-wise templates (CBSE, WBBSE, Karnataka)</li><li>Chemistry notation</li></ul></div>
+    <div class="phase"><div class="when">After</div><h3>More languages</h3><ul><li>Marathi, Tamil, Telugu, Odia next</li><li>Reach teachers through school and coaching networks and teacher groups</li><li>Free for teachers; institutes pay for shared question banks</li></ul></div>
+  </div>
+  <p style="margin: 34px 0 0; font: italic 26px var(--serif)">The pilot's one number: <span class="lemon" style="font-style: normal; font-family: var(--ui)">minutes to make a 10-question worksheet</span>, against an evening today.</p>
+  <div class="num">09</div>
+</section>
+
+<!-- 10 · where it stands -->
+<section class="slide ink">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <div class="kicker">Where it stands today</div>
+  <h2>Built and working</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">4</div><div class="l">languages, Latin and native script</div></div>
+    <div class="stat"><div class="n">47</div><div class="l">famous equations by name</div></div>
+    <div class="stat"><div class="n">101</div><div class="l">automated tests, incl. a full demo replay</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">keys or accounts needed to use it</div></div>
+  </div>
+  <ul class="plain" style="margin-top: 40px; font-size: 21px">
+    <li><b>Code:</b> <span class="mono">github.com/fractalsaurabh0710/ganitvani</span></li>
+    <li><b>Try it:</b> <span class="mono">fractalsaurabh0710.github.io/ganitvani</span> · or <span class="mono">docker compose up</span> → localhost:3000</li>
+    <li><b>Stack:</b> Vite, React, TypeScript, KaTeX, plain CSS. Offline-first.</li>
+  </ul>
+  <div class="num">10</div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-tex]').forEach((el) => {
+    katex.render(el.dataset.tex, el, { throwOnError: true, displayMode: false });
+  });
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

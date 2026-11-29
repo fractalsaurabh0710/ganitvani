@@ -65,3 +65,10 @@ Choices made while building without stopping to ask. Each one says what and why.
 - **Docker** isn't installed on this machine, so `docker compose up` was not run. The Dockerfile and nginx config are standard; the lockfile includes the linux-x64 and musl binaries Vite and TypeScript need.
 - Built-in mic and spoken replies depend on the browser and the voices installed. They were not exercised with a real microphone in this build session; without Web Speech support the app shows "Built-in mic needs Chrome or Edge."
 - Bengali and Kannada word lists need a native speaker's review.
+
+## Submission materials
+
+- **Live link on GitHub Pages.** The app is entirely static, so Pages fits. The Pages build sets `BASE_PATH=/ganitvani/`; local, `npm start` and Docker builds keep `/`. The workflow runs the tests before publishing and copies `index.html` to `404.html` for deep links.
+- **Pitch deck as HTML printed to PDF** with headless Edge, in the same print-shop style and with the maths typeset by KaTeX. The equations on the "say → get" slide are the parser's real, tested outputs. No market numbers are quoted, because none were verified.
+- **Screenshots and the sample worksheet are captured by a script** that drives the real demo over the DevTools protocol (`scripts/cdp.mjs`, zero dependencies), so they can be regenerated after any UI change.
+- **The demo video is recorded by a person with Wispr Flow**, not generated: the brief is to show the product working with real dictation. `docs/DEMO-VIDEO.md` has the script.
