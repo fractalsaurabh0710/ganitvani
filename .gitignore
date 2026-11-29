@@ -7,3 +7,4 @@ tests/out
 .claude/settings.local.json
 *.tsbuildinfo
 .claude/
+video/

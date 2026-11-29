@@ -17,13 +17,13 @@ const CANDIDATES = [
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function launch({ width = 1600, height = 1000, scale = 2 } = {}) {
+export async function launch({ width = 1600, height = 1000, scale = 2, args = [], emulate = true } = {}) {
   const exe = CANDIDATES.find((p) => existsSync(p));
   if (!exe) throw new Error('No Edge or Chrome found. Set BROWSER=/path/to/browser.');
   const port = 9300 + Math.floor(Math.random() * 500);
   const proc = spawn(exe, [
     '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'gv-'))}`,
-    '--no-first-run', '--no-default-browser-check', '--disable-extensions', `--window-size=${width},${height}`, 'about:blank',
+    '--no-first-run', '--no-default-browser-check', '--disable-extensions', `--window-size=${width},${height}`, ...args, 'about:blank',
   ], { stdio: 'ignore' });
 
   let wsUrl;
@@ -56,7 +56,7 @@ export async function launch({ width = 1600, height = 1000, scale = 2 } = {}) {
   });
 
   await send('Page.enable');
-  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: false });
+  if (emulate) await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: false });
 
   const page = {
     send,
@@ -66,8 +66,9 @@ export async function launch({ width = 1600, height = 1000, scale = 2 } = {}) {
       await loaded;
       await sleep(600);
     },
-    async eval(expression) {
-      const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    async eval(expression, { gesture = false } = {}) {
+      const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: gesture });
+      if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
       return r.result.value;
     },
     async key(key, { code, vk, alt = false, text } = {}) {
@@ -85,7 +86,9 @@ export async function launch({ width = 1600, height = 1000, scale = 2 } = {}) {
     },
     async close() {
       ws.close();
-      proc.kill();
+      // kill the whole browser process tree, not just the launcher
+      if (process.platform === 'win32') spawn('taskkill', ['/PID', String(proc.pid), '/T', '/F'], { stdio: 'ignore' });
+      else proc.kill();
     },
   };
   return page;

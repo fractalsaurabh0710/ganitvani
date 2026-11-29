@@ -142,3 +142,4 @@ Open **Settings**, paste an Anthropic API key, and an **Ask Claude** card appear
 - `docs/deck/index.html` is the pitch deck source; `node scripts/deck-pdf.mjs` prints it to `docs/Ganitvani-pitch-deck.pdf` with headless Edge or Chrome.
 - `node scripts/capture.mjs` runs the demo in a headless browser against http://localhost:3000 and refreshes the screenshots in `docs/media/` and `docs/sample-worksheet.pdf`.
 - Every push to `main` runs the tests and publishes the live demo to GitHub Pages (`.github/workflows/pages.yml`).
+- `node scripts/record-demo.mjs` records a captioned, silent walkthrough of the demo to `video/ganitvani-demo.webm` (1920×1080, about 2 minutes), using the browser's own screen recorder. No ffmpeg needed.

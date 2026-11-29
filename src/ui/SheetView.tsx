@@ -92,10 +92,20 @@ function BlockView({ block, n, run }: { block: Block; n: number; run: Run }) {
   );
 }
 
+/** Scroll to whichever block was just added or changed (a new question, its options, an edit). */
+function useFollowChanges(blocks: Block[]) {
+  const prev = useRef(blocks);
+  useEffect(() => {
+    const before = new Map(prev.current.map((b) => [b.id, b]));
+    prev.current = blocks;
+    const changed = [...blocks].reverse().find((b) => before.get(b.id) !== b);
+    if (changed) document.querySelector(`[data-block="${changed.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [blocks]);
+}
+
 export function SheetView({ sheet, run }: { sheet: Sheet; run: Run }) {
-  const endRef = useRef<HTMLDivElement>(null);
   const count = sheet.blocks.length;
-  useEffect(() => { if (count) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [count]);
+  useFollowChanges(sheet.blocks);
 
   const h = sheet.header;
   const qs = questions(sheet);
@@ -115,8 +125,11 @@ export function SheetView({ sheet, run }: { sheet: Sheet; run: Run }) {
 
         <div className="paper-body">
           {!count && <p className="paper-empty">The sheet is empty. Speak a question, an equation, or the name of one.</p>}
-          {sheet.blocks.map((b) => <BlockView key={b.id} block={b} n={b.kind === 'question' ? ++n : n} run={run} />)}
-          <div ref={endRef} />
+          {sheet.blocks.map((b) => (
+            <div key={b.id} data-block={b.id}>
+              <BlockView block={b} n={b.kind === 'question' ? ++n : n} run={run} />
+            </div>
+          ))}
         </div>
 
         {qs.some((q) => q.answer) && (
